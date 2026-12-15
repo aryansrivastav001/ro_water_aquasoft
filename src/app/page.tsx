@@ -10,11 +10,18 @@ export default function Home() {
       {/*hero Section*/}
       <div className="bg-[#F3F3F3] w-full pt-[130px] md:pt-[140px]">
         <div className="container mt-10 md:mt-16 grid grid-cols-12 gap-5 md:gap-10">
-          <div className="col-span-12 lg:col-span-6 lg:mt-15  ">
+          <div className="col-span-12 lg:col-span-6 lg:mt-0">
+            <div className="mb-15 inline-block bg-[#075985]/10 border border-[#075985]/20 px-3.5 py-1 rounded-full">
+              <p className="text-[#075985] font-semibold text-xs sm:text-sm tracking-wide ">
+                💧 Premium Water Purification & Supply
+              </p>
+            </div>
             <h1 className="text-[#414141] text-[clamp(30px,7.5vw,37px)] md:text-[50px] lg:text-[60px] font-bold leading-tight w-full">
               Pure Water, <span className="text-[#075985]">Pure Life</span>
             </h1>
-            <p className="text-[#414141] mt-3">Delivering clean, safe, and refreshing water to your community.</p>
+            <p className="text-[#414141] mt-3 leading-relaxed">
+              Delivering clean, safe, and refreshing water to your community. Our state-of-the-art purification plants utilize advanced RO, UV, and ozonation technologies to ensure every drop meets the highest standards of purity, health, and great taste for homes, offices, and businesses.
+            </p>
             <div className="flex items-center gap-3 sm:gap-4 mt-6">
               <ScrollLink href="#enquiry" className="animate-bounce bg-[#075985] px-3 sm:px-4 py-1.5 sm:py-2 rounded-[10px] sm:rounded-[13px] w-[120px] sm:w-[160px] h-[32px] sm:h-[40px] flex items-center justify-center text-[#EFEFEF] text-[10px] sm:text-sm border-2 sm:border-3 border-[#608D11] whitespace-nowrap">
                 ENQUIRE NOW
@@ -69,19 +76,20 @@ export default function Home() {
           <p className="font-bold">WHAT WE OFFER</p>
           <hr className="w-15 border-[2px] border-[#608D11] ml-3" />
         </div>
-        <div className="flex justify-center text-center pb-20">
+        <div className="flex flex-col items-center justify-center text-center pb-20">
           <p className="font-bold pt-16 text-3xl"><i><span className="text-[#075985]">Water Solutions</span> <br />for Every Need </i></p>
+          <p className="text-[#414141] mt-4 max-w-xl px-4">Providing advanced filtration, purification, and bottling solutions tailored to deliver safe, clean, and refreshing water for every residential and commercial requirement.</p>
         </div>
         <div className="container my-10 grid grid-cols-12 gap-5">
           <div className="col-span-12 sm:col-span-6 lg:col-span-3 flex justify-center">
-            <WhatWeOffer icon="/images/icon2.png" title="Modern RO &UV" des="Filtration Units" />
+            <WhatWeOffer icon="/images/icon2.png" title="Modern RO &UV" des="Advanced multi-stage purification units for crystal clear, safe water." />
           </div>
           <div className="col-span-12 sm:col-span-6 lg:col-span-3 flex justify-center">
-            <WhatWeOffer icon="/images/icon3.png" title="Automated" des="Bottling Plant" /></div>
+            <WhatWeOffer icon="/images/icon3.png" title="Automated" des="High-speed automated bottling plant ensuring hygienic packaging." /></div>
           <div className="col-span-12 sm:col-span-6 lg:col-span-3 flex justify-center">
-            <WhatWeOffer icon="/images/icon1.png" title="Eco-friendly" /></div>
+            <WhatWeOffer icon="/images/icon1.png" title="Eco-friendly" des="Sustainable green practices preserving natural water resources." /></div>
           <div className="col-span-12 sm:col-span-6 lg:col-span-3 flex justify-center">
-            <WhatWeOffer icon="/images/icon4.png" title="Quality Control" des="Laboratory" /></div>
+            <WhatWeOffer icon="/images/icon4.png" title="Quality Control" des="Rigorous laboratory testing maintaining strict purity standards." /></div>
         </div>
       </section>
       <Process/>

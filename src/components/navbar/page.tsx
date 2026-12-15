@@ -34,7 +34,7 @@ const Navbar = () => {
   };
 
   return (
-    <div className="w-full fixed">
+    <div className="w-full fixed z-50">
       <div
         className={`absolute inset-0 transition-all duration-300 ${isScrolled
           ? "bg-[#F3F3F3]/70 backdrop-blur-sm shadow-md"
@@ -43,10 +43,10 @@ const Navbar = () => {
       />
       <div className="relative">
         <div className="container">
-          <nav className="flex justify-between items-center p-4 relative">
+          <nav className="flex justify-between items-center px-4 relative">
           {/* Left side logo */}
           <div className="flex items-center space-x-4">
-            <img src="/images/waterbrand.png" alt="Logo" className="h-auto w-[85px]" />
+            <img src="/images/waterbrand.png" alt="Logo" style={{ height: "94px", width: "200px", objectFit: "contain" }} />
           </div>
 
           {/* Center links - hidden on small screens */}
@@ -58,7 +58,7 @@ const Navbar = () => {
           </div>
 
           {/* Right side button - hidden on small screens */}
-          <ScrollLink href="#enquiry" className="hidden md:flex bg-sky-800 border-3 border-[#608D11] px-4 py-2 rounded-[13px] w-[160px] h-[40px] items-center justify-center text-[#EFEFEF] ">
+          <ScrollLink href="#enquiry" className="hidden md:flex bg-sky-800 border-3 border-[#608D11] px-3 py-1.5 rounded-[10px] w-[150px] h-[36px] items-center justify-center text-[#EFEFEF] text-sm">
             ENQUIRE NOW
           </ScrollLink>
 

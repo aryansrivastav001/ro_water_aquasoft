@@ -3,14 +3,14 @@ import React from 'react'
 export default function WhatWeOffer(props: { icon?: string; title?: string; des?: string }) {
   return (
     <>
-      <div className="card">
+      <div className="transition-transform duration-300 hover:-translate-y-2">
         <div
           style={{
             width: '290px',
             height: '300px',
             borderRadius: '0 50px 0 50px',
             boxShadow: '0 4px 20px rgba(0, 0, 0, 0.15)',
-            backgroundColor: 'white',
+            backgroundColor: '#FAFAFA',
             padding: '30px',
             display: 'flex',
             flexDirection: 'column',

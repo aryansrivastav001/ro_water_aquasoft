@@ -8,7 +8,7 @@ export default function Card(props: { icon?: string; title: string; des: string 
         borderRadius: '50px 50px 50px 0',
         boxShadow: '0 4px 20px rgba(0, 0, 0, 0.15)',
         padding: '30px',
-        backgroundColor:"white",
+        backgroundColor: "#FAFAFA",
       }}
     >
       {props.icon && <img src={props.icon} alt="icon" style={{ width: '24px', height: '24px', marginBottom: '8px' }} />}

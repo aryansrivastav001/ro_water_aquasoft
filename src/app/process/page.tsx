@@ -1,4 +1,5 @@
 import React from 'react'
+import ScrollLink from "@/components/scrollLink/page";
 
 export default function process() {
   return (
@@ -78,7 +79,7 @@ export default function process() {
           </div>
         </div>
 
-        <div className="bg-[#075985] mt-20 p-20  ">
+        <div className="bg-[#075985] mt-10 py-10 px-6">
           <div className="container grid grid-cols-12 gap-6 text-center flex flex-col justify-center items-center ">
             <div className="col-span-12 sm:col-span-6 lg:col-span-3">
               <h1 className="text-[50px] text-white font-bold">
@@ -109,8 +110,17 @@ export default function process() {
             </div>
           </div>
         </div>
-        <div className="banner">
-          <img src="/images/banner.png"className='w-full h-auto' alt="banner" />
+        <div className=" mt-6 relative bg-gradient-to-r from-[#0a2540] via-[#075985] to-[#0284c7] py-20 px-6 text-center overflow-hidden">
+          <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+          <div className="relative z-10 max-w-3xl mx-auto">
+            <h2 className="text-white text-3xl md:text-5xl font-bold mb-4">Pure Water, Healthy Future</h2>
+            <p className="text-sky-100 text-base md:text-lg mb-8">
+              Experience the unmatched freshness and safety of our advanced multi-stage purified drinking water delivered right to your doorstep.
+            </p>
+            <ScrollLink href="#enquiry" className="inline-flex items-center justify-center bg-white text-[#075985] font-bold px-8 py-3 rounded-xl shadow-lg hover:bg-sky-50 transition-all duration-300">
+              Get Started Today
+            </ScrollLink>
+          </div>
         </div>
       </section>
     </>
