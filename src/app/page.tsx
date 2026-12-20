@@ -3,6 +3,12 @@ import ScrollLink from "@/components/scrollLink/page";
 import WhatWeOffer from "@/components/whatWeOffer/page";
 import Process from "./process/page"
 import Enquiry from "./contact/page"
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "RO Mineral Water Plant | Best Water In India ",
+  description: "AquaSoft offers quality RO Mineral Water Plants and advanced water purification solutions",
+};
 
 export default function Home() {
   return (
@@ -32,7 +38,7 @@ export default function Home() {
             </div>
           </div>
           <div className="col-span-12 lg:col-span-6 flex justify-center items-center">
-            <img src="/images/heropic.png" className="w-[70%] h-auto object-contain" />
+            <img src="/images/heropic.png"alt="RO Mineral Water Plant and Water Purification System by AquaSoft" className="w-[70%] h-auto object-contain" />
           </div>
         </div>
       </div>
@@ -40,7 +46,7 @@ export default function Home() {
       <div id="about" className="container mt-10">
         <div className="grid grid-cols-12 gap-6">
           <div className="col-span-12 lg:col-span-6">
-            <img src="/images/aboutuspic.png" className="w-full lg:w-[90%] h-auto object-contain" alt="" /></div>
+            <img src="/images/aboutuspic.png" alt="About AquaSoft - RO Water Purification Plant and Mineral Water Solutions" className="w-full lg:w-[90%] h-auto object-contain" /></div>
           <div className="col-span-12 lg:col-span-6 flex flex-col justify-center">
             <div className="flex items-center">
               <p className="text-[#075985] font-bold">OUR STORY</p>

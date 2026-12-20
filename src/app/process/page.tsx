@@ -1,7 +1,66 @@
-import React from 'react'
+'use client';
+
+import React, { useEffect, useState, useRef } from 'react';
 import ScrollLink from "@/components/scrollLink/page";
 
-export default function process() {
+function useCounter(end: number, duration: number = 2000, suffix: string = '') {
+  const [count, setCount] = useState(0);
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          // Reset and trigger animation whenever it enters the viewport
+          setCount(0);
+          let startTime: number | null = null;
+          let animationFrameId: number;
+
+          const animate = (timestamp: number) => {
+            if (!startTime) startTime = timestamp;
+            const progress = timestamp - startTime;
+            const percentage = Math.min(progress / duration, 1);
+            
+            // easeOutExpo
+            const currentCount = percentage === 1 ? end : Math.floor(end * (1 - Math.pow(2, -10 * percentage)));
+
+            setCount(currentCount);
+
+            if (percentage < 1) {
+              animationFrameId = requestAnimationFrame(animate);
+            }
+          };
+
+          animationFrameId = requestAnimationFrame(animate);
+
+          return () => {
+            cancelAnimationFrame(animationFrameId);
+          };
+        }
+      },
+      { threshold: 0.3 }
+    );
+
+    if (ref.current) {
+      observer.observe(ref.current);
+    }
+
+    return () => {
+      if (ref.current) {
+        observer.unobserve(ref.current);
+      }
+    };
+  }, [end, duration]);
+
+  return { ref, count: count.toLocaleString() + suffix };
+}
+
+export default function Process() {
+  const c1 = useCounter(10000, 2000, '+');
+  const c2 = useCounter(50000, 2000, '+');
+  const c3 = useCounter(99.9, 2000, '%');
+  const c4 = useCounter(2, 2000, '+');
+
   return (
     <>
       <section id="process" className="bg-[#F3F3F3]">
@@ -81,30 +140,30 @@ export default function process() {
 
         <div className="bg-[#075985] mt-10 py-10 px-6">
           <div className="container grid grid-cols-12 gap-6 text-center flex flex-col justify-center items-center ">
-            <div className="col-span-12 sm:col-span-6 lg:col-span-3">
+            <div ref={c1.ref} className="col-span-12 sm:col-span-6 lg:col-span-3">
               <h1 className="text-[50px] text-white font-bold">
-                10,000+
+                {c1.count}
               </h1>
               <p className="text-white">Happy Customers</p>
             </div>
 
-            <div className="col-span-12 sm:col-span-6 lg:col-span-3">
+            <div ref={c2.ref} className="col-span-12 sm:col-span-6 lg:col-span-3">
               <h1 className="text-[50px] text-white font-bold">
-                50,000+
+                {c2.count}
               </h1>
               <p className="text-white">Bottles Delivered Daily</p>
             </div>
 
-            <div className="col-span-12 sm:col-span-6 lg:col-span-3">
+            <div ref={c3.ref} className="col-span-12 sm:col-span-6 lg:col-span-3">
               <h1 className="text-[50px] text-white font-bold">
-                99.9%
+                {c3.count}
               </h1>
               <p className="text-white">Purity Rate</p>
             </div>
 
-            <div className="col-span-12 sm:col-span-6 lg:col-span-3">
+            <div ref={c4.ref} className="col-span-12 sm:col-span-6 lg:col-span-3">
               <h1 className="text-[50px] text-white font-bold">
-                2+
+                {c4.count}
               </h1>
               <p className="text-white">Years of Trust</p>
             </div>
