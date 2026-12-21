@@ -1,5 +1,7 @@
 "use server";
 
+import { headers } from "next/headers";
+
 export type EnquiryState = {
   success?: boolean;
   message?: string;
@@ -51,7 +53,10 @@ export async function submitEnquiry(
   }
 
   try {
-    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL ?? "http://localhost:3000";
+    const headersList = await headers();
+    const host = headersList.get("host") || "localhost:3000";
+    const protocol = headersList.get("x-forwarded-proto") || (process.env.VERCEL_URL ? "https" : "http");
+    const baseUrl = `${protocol}://${host}`;
     const response = await fetch(`${baseUrl}/api/auth/register`, {
       method: "POST",
         headers: { "Content-Type": "application/json" },
